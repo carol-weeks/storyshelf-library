@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graduation by Carol Ann Weeks</title><meta name="description" content="Graduation by Carol Ann Weeks"><meta property="og:title" content="Graduation by Carol Ann Weeks"><meta property="og:description" content="Graduation by Carol Ann Weeks"><style>
+:root{--size:1.25rem;--bg:#fff;--fg:#111;--link:#0033cc;--panel:#eef1f6}
+:root[data-theme=dark]{--bg:#111;--fg:#f2f2f2;--link:#9ec1ff;--panel:#262a33}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111;--fg:#f2f2f2;--link:#9ec1ff;--panel:#262a33}}
+[hidden]{display:none!important}
+body{font-family:Georgia,"Times New Roman",serif;font-size:var(--size);line-height:1.7;
+max-width:42rem;margin:0 auto;padding:1rem;background:var(--bg);color:var(--fg)}
+a{color:var(--link);text-decoration:underline;text-underline-offset:.15em}
+a:focus,button:focus{outline:3px solid var(--fg);outline-offset:2px}
+a:focus{background:#ffe066;color:#000}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:.5rem;top:.5rem;background:#ffe066;color:#000;padding:.5rem;z-index:9}
+header{border-bottom:2px solid var(--fg);margin-bottom:1rem}
+.site-title{font-size:1.4em;font-weight:bold;margin:.5rem 0}
+nav ul{list-style:none;padding:0;margin:.3rem 0;display:flex;flex-wrap:wrap;gap:.3rem 1.5rem}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0 1rem}
+button{font:inherit;font-size:.8em;min-height:44px;min-width:44px;padding:.3rem .9rem;
+border:2px solid var(--fg);border-radius:.4rem;background:var(--panel);color:var(--fg);cursor:pointer}
+h1,h2{line-height:1.3}li{margin:.4rem 0}
+.meta{font-style:italic}
+.link-box{background:var(--panel);padding:.5rem .8rem;border-radius:.4rem;word-break:break-all}
+footer{border-top:2px solid var(--fg);margin-top:2rem;padding-top:.5rem;font-size:.9em}
+.poem{white-space:pre-line}
+@media print{.tools,.skip,nav,#status{display:none}}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header><p class="site-title"><a href="index.html">Carol Ann Weeks&#x27;s Stories</a></p><nav aria-label="Site"><ul><li><a href="index.html">Carol Ann Weeks&#x27;s works</a></li><li><a href="https://carol-weeks.github.io/storyshelf-library/">The whole library</a></li></ul></nav><div class="tools" id="tools" role="group" aria-label="Reading tools" hidden><button type="button" id="read" hidden>Read aloud</button><button type="button" id="stop" hidden>Stop reading</button><button type="button" id="bigger">Bigger text</button><button type="button" id="smaller">Smaller text</button><button type="button" id="theme">Dark colors</button></div><p id="status" role="status" aria-live="polite"></p></header><main id="main"><article><h1>Graduation</h1><p class="meta">Poem by <a href="index.html">Carol Ann Weeks</a>. 27 words, about 1 minute to read. Published on December 17, 2026.</p><section id="ch1"><div class="poem">
+Graduation is big,
+Caps &amp; Gowns,
+Tassels &amp; Medallions,
+Diplomas &amp; Certificants,
+Loved ones &amp; Friends,
+Graduation is big,
+Okay Seniors High School 
+Rocks at
+Senica High.</div></section></article><p><a href="index.html">Back to all works</a></p></main><footer><p>Made with Story Shelf, an app that blind and sighted writers can use. Every page works with screen readers and the keyboard.</p></footer><script>
+(function(){
+var d=document.documentElement;
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function put(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var size=parseFloat(get("ss-size"))||1.25,theme=get("ss-theme")||"";
+var st=document.getElementById("status");
+function say(m){st.textContent="";setTimeout(function(){st.textContent=m},60)}
+function dark(){return theme?theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function apply(){d.style.setProperty("--size",size+"rem");
+ if(theme)d.setAttribute("data-theme",theme);else d.removeAttribute("data-theme");
+ document.getElementById("theme").textContent=dark()?"Light colors":"Dark colors"}
+function by(id,f){document.getElementById(id).addEventListener("click",f)}
+document.getElementById("tools").hidden=false;
+by("bigger",function(){size=Math.min(3,Math.round((size+0.25)*100)/100);put("ss-size",size);apply();
+ say("Text size "+Math.round(size/1.25*100)+" percent")});
+by("smaller",function(){size=Math.max(0.875,Math.round((size-0.25)*100)/100);put("ss-size",size);apply();
+ say("Text size "+Math.round(size/1.25*100)+" percent")});
+by("theme",function(){theme=dark()?"light":"dark";put("ss-theme",theme);apply();
+ say(theme==="dark"?"Dark colors on":"Light colors on")});
+var art=document.querySelector("article"),rb=document.getElementById("read"),sb=document.getElementById("stop");
+if(art&&window.speechSynthesis){
+ rb.hidden=false;
+ by("read",function(){speechSynthesis.cancel();
+  var parts=art.querySelectorAll("h1,h2,p,.poem");
+  for(var i=0;i<parts.length;i++){var t=parts[i].textContent.trim();
+   if(t)speechSynthesis.speak(new SpeechSynthesisUtterance(t))}
+  rb.hidden=true;sb.hidden=false;sb.focus();
+  var u=new SpeechSynthesisUtterance(" ");u.onend=function(){rb.hidden=false;sb.hidden=true};
+  speechSynthesis.speak(u)});
+ by("stop",function(){speechSynthesis.cancel();sb.hidden=true;rb.hidden=false;rb.focus();say("Reading stopped")});
+}
+apply();
+})();
+</script></body></html>
